@@ -137,7 +137,7 @@ function DatePresets({
           return (
             <Button
               key={label}
-              variant={isActive ? "outline" : "ghost"}
+              variant={isActive ? "outline-solid" : "ghost"}
               size="sm"
               onClick={() => onSelect({ from, to })}
               className={cn(

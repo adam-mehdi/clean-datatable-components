@@ -59,7 +59,7 @@ export default function Home() {
                     <Timeline />
                     <Toolbar />
                   </div>
-                  <GridTable className="border-l-1 md:border-l-0" />
+                  <GridTable className="border-l md:border-l-0" />
                 </div>
               </div>
             </div>
@@ -441,8 +441,8 @@ function GuideBadgeLink({ className }: { className?: string }) {
         className="border-dashed border-border bg-background pr-1.5"
       >
         Guide{" "}
-        <ArrowRight className="relative mb-[1px] inline h-3 w-0 transition-all group-hover:w-3" />
-        <ChevronRight className="relative mb-[1px] inline h-3 w-3 transition-all group-hover:w-0" />
+        <ArrowRight className="relative mb-px inline h-3 w-0 transition-all group-hover:w-3" />
+        <ChevronRight className="relative mb-px inline h-3 w-3 transition-all group-hover:w-0" />
       </Badge>
     </NextLink>
   );

@@ -40,7 +40,7 @@ export function PopoverPercentile({
     <Popover>
       <PopoverTrigger
         className={cn(
-          "font-mono flex items-center gap-1 rounded-md ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          "font-mono flex items-center gap-1 rounded-md ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           className
         )}
       >

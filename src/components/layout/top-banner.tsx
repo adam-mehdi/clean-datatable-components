@@ -13,8 +13,8 @@ export function TopBanner() {
                 Infinite Scroll
               </span>{" "}
               <span className="mr-1">Now Available, Inspired by Vercel</span>
-              <ArrowRight className="relative mb-[1px] inline h-4 w-0 transition-all group-hover:w-4" />
-              <ChevronRight className="relative mb-[1px] inline h-4 w-4 transition-all group-hover:w-0" />
+              <ArrowRight className="relative mb-px inline h-4 w-0 transition-all group-hover:w-4" />
+              <ChevronRight className="relative mb-px inline h-4 w-4 transition-all group-hover:w-0" />
             </Link>
           </p>
         </div>

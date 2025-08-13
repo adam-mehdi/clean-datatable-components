@@ -43,7 +43,7 @@ function RowAction({ label, value }: { label: string; value: string }) {
       </TableCell>
       <TableCell className="relative py-1 font-mono">
         {value}
-        <div className="absolute top-1.5 right-1.5 invisible group-hover:visible backdrop-blur-sm bg-background p-0.5 rounded-sm border border-border">
+        <div className="absolute top-1.5 right-1.5 invisible group-hover:visible backdrop-blur-xs bg-background p-0.5 rounded-sm border border-border">
           {!isCopied ? (
             <Copy className="h-3 w-3" />
           ) : (

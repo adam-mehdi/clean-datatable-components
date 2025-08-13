@@ -40,9 +40,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     maxSize: 27,
     meta: {
       headerClassName:
-        "w-[--header-level-size] max-w-[--header-level-size] min-w-[--header-level-size]",
+        "w-(--header-level-size) max-w-(--header-level-size) min-w-(--header-level-size)",
       cellClassName:
-        "w-[--col-level-size] max-w-[--col-level-size] min-w-[--col-level-size]",
+        "w-(--col-level-size) max-w-(--col-level-size) min-w-(--col-level-size)",
     },
   },
   {
@@ -60,9 +60,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     minSize: 200,
     meta: {
       headerClassName:
-        "w-[--header-date-size] max-w-[--header-date-size] min-w-[--header-date-size]",
+        "w-(--header-date-size) max-w-(--header-date-size) min-w-(--header-date-size)",
       cellClassName:
-        "font-mono w-[--col-date-size] max-w-[--col-date-size] min-w-[--col-date-size]",
+        "font-mono w-(--col-date-size) max-w-(--col-date-size) min-w-(--col-date-size)",
     },
   },
   {
@@ -78,9 +78,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     meta: {
       label: "Request Id",
       cellClassName:
-        "font-mono w-[--col-uuid-size] max-w-[--col-uuid-size] min-w-[--col-uuid-size]",
+        "font-mono w-(--col-uuid-size) max-w-(--col-uuid-size) min-w-(--col-uuid-size)",
       headerClassName:
-        "min-w-[--header-uuid-size] w-[--header-uuid-size] max-w-[--header-uuid-size]",
+        "min-w-(--header-uuid-size) w-(--header-uuid-size) max-w-(--header-uuid-size)",
     },
   },
   {
@@ -96,9 +96,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     minSize: 60,
     meta: {
       headerClassName:
-        "w-[--header-status-size] max-w-[--header-status-size] min-w-[--header-status-size]",
+        "w-(--header-status-size) max-w-(--header-status-size) min-w-(--header-status-size)",
       cellClassName:
-        "font-mono w-[--col-status-size] max-w-[--col-status-size] min-w-[--col-status-size]",
+        "font-mono w-(--col-status-size) max-w-(--col-status-size) min-w-(--col-status-size)",
     },
   },
   {
@@ -111,9 +111,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     minSize: 69,
     meta: {
       cellClassName:
-        "font-mono text-muted-foreground w-[--col-method-size] max-w-[--col-method-size] min-w-[--col-method-size]",
+        "font-mono text-muted-foreground w-(--col-method-size) max-w-(--col-method-size) min-w-(--col-method-size)",
       headerClassName:
-        "w-[--header-method-size] max-w-[--header-method-size] min-w-[--header-method-size]",
+        "w-(--header-method-size) max-w-(--header-method-size) min-w-(--header-method-size)",
     },
   },
   {
@@ -126,8 +126,8 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     size: 125,
     minSize: 125,
     meta: {
-      cellClassName: "font-mono w-[--col-host-size] max-w-[--col-host-size]",
-      headerClassName: "min-w-[--header-host-size] w-[--header-host-size]",
+      cellClassName: "font-mono w-(--col-host-size) max-w-(--col-host-size)",
+      headerClassName: "min-w-(--header-host-size) w-(--header-host-size)",
     },
   },
   {
@@ -141,9 +141,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     minSize: 130,
     meta: {
       cellClassName:
-        "font-mono w-[--col-pathname-size] max-w-[--col-pathname-size]",
+        "font-mono w-(--col-pathname-size) max-w-(--col-pathname-size)",
       headerClassName:
-        "min-w-[--header-pathname-size] w-[--header-pathname-size]",
+        "min-w-(--header-pathname-size) w-(--header-pathname-size)",
     },
   },
   {
@@ -162,9 +162,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     minSize: 110,
     meta: {
       headerClassName:
-        "w-[--header-latency-size] max-w-[--header-latency-size] min-w-[--header-latency-size]",
+        "w-(--header-latency-size) max-w-(--header-latency-size) min-w-(--header-latency-size)",
       cellClassName:
-        "font-mono w-[--col-latency-size] max-w-[--col-latency-size] min-w-[--col-latency-size]",
+        "font-mono w-(--col-latency-size) max-w-(--col-latency-size) min-w-(--col-latency-size)",
     },
   },
   {
@@ -196,9 +196,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     minSize: 163,
     meta: {
       headerClassName:
-        "w-[--header-regions-size] max-w-[--header-regions-size] min-w-[--header-regions-size]",
+        "w-(--header-regions-size) max-w-(--header-regions-size) min-w-(--header-regions-size)",
       cellClassName:
-        "font-mono w-[--col-regions-size] max-w-[--col-regions-size] min-w-[--col-regions-size]",
+        "font-mono w-(--col-regions-size) max-w-(--col-regions-size) min-w-(--col-regions-size)",
     },
   },
   {
@@ -281,9 +281,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     meta: {
       label: "Timing Phases",
       headerClassName:
-        "w-[--header-timing-size] max-w-[--header-timing-size] min-w-[--header-timing-size]",
+        "w-(--header-timing-size) max-w-(--header-timing-size) min-w-(--header-timing-size)",
       cellClassName:
-        "font-mono w-[--col-timing-size] max-w-[--col-timing-size] min-w-[--col-timing-size]",
+        "font-mono w-(--col-timing-size) max-w-(--col-timing-size) min-w-(--col-timing-size)",
     },
   },
   {
@@ -303,9 +303,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     meta: {
       label: "DNS",
       headerClassName:
-        "w-[--header-timing-dns-size] max-w-[--header-timing-dns-size] min-w-[--header-timing-dns-size]",
+        "w-(--header-timing-dns-size) max-w-(--header-timing-dns-size) min-w-(--header-timing-dns-size)",
       cellClassName:
-        "font-mono w-[--col-timing-dns-size] max-w-[--col-timing-dns-size] min-w-[--col-timing-dns-size]",
+        "font-mono w-(--col-timing-dns-size) max-w-(--col-timing-dns-size) min-w-(--col-timing-dns-size)",
     },
   },
   {
@@ -326,9 +326,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     meta: {
       label: "Connection",
       headerClassName:
-        "w-[--header-timing-connection-size] max-w-[--header-timing-connection-size] min-w-[--header-timing-connection-size]",
+        "w-(--header-timing-connection-size) max-w-(--header-timing-connection-size) min-w-(--header-timing-connection-size)",
       cellClassName:
-        "font-mono w-[--col-timing-connection-size] max-w-[--col-timing-connection-size] min-w-[--col-timing-connection-size]",
+        "font-mono w-(--col-timing-connection-size) max-w-(--col-timing-connection-size) min-w-(--col-timing-connection-size)",
     },
   },
   {
@@ -348,9 +348,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     meta: {
       label: "TLS",
       headerClassName:
-        "w-[--header-timing-tls-size] max-w-[--header-timing-tls-size] min-w-[--header-timing-tls-size]",
+        "w-(--header-timing-tls-size) max-w-(--header-timing-tls-size) min-w-(--header-timing-tls-size)",
       cellClassName:
-        "font-mono w-[--col-timing-tls-size] max-w-[--col-timing-tls-size] min-w-[--col-timing-tls-size]",
+        "font-mono w-(--col-timing-tls-size) max-w-(--col-timing-tls-size) min-w-(--col-timing-tls-size)",
     },
   },
   {
@@ -370,9 +370,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     meta: {
       label: "TTFB",
       headerClassName:
-        "w-[--header-timing-ttfb-size] max-w-[--header-timing-ttfb-size] min-w-[--header-timing-ttfb-size]",
+        "w-(--header-timing-ttfb-size) max-w-(--header-timing-ttfb-size) min-w-(--header-timing-ttfb-size)",
       cellClassName:
-        "font-mono w-[--col-timing-ttfb-size] max-w-[--col-timing-ttfb-size] min-w-[--col-timing-ttfb-size]",
+        "font-mono w-(--col-timing-ttfb-size) max-w-(--col-timing-ttfb-size) min-w-(--col-timing-ttfb-size)",
     },
   },
   {
@@ -393,9 +393,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     meta: {
       label: "Transfer",
       headerClassName:
-        "w-[--header-timing-transfer-size] max-w-[--header-timing-transfer-size] min-w-[--header-timing-transfer-size]",
+        "w-(--header-timing-transfer-size) max-w-(--header-timing-transfer-size) min-w-(--header-timing-transfer-size)",
       cellClassName:
-        "font-mono w-[--col-timing-transfer-size] max-w-[--col-timing-transfer-size] min-w-[--col-timing-transfer-size]",
+        "font-mono w-(--col-timing-transfer-size) max-w-(--col-timing-transfer-size) min-w-(--col-timing-transfer-size)",
     },
   },
 ];

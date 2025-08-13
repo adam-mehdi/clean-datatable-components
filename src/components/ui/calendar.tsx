@@ -31,11 +31,11 @@ export const Calendar = ({
         [UI.MonthCaption]: "flex justify-center items-center h-7",
         [UI.CaptionLabel]: "text-sm font-medium",
         [UI.PreviousMonthButton]: cn(
-          buttonVariants({ variant: "outline" }),
+          buttonVariants({ variant: "outline-solid" }),
           "absolute left-1 top-0 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
         ),
         [UI.NextMonthButton]: cn(
-          buttonVariants({ variant: "outline" }),
+          buttonVariants({ variant: "outline-solid" }),
           "absolute right-1 top-0 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
         ),
         [UI.MonthGrid]: "w-full border-collapse space-y-1",
