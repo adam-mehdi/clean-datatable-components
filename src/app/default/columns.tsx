@@ -27,6 +27,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     accessorKey: "regions",
     header: "Regions",
     enableGrouping: true,
+    meta: {
+      label: "Regions",
+    },
     cell: ({ row }) => {
       const value = row.getValue("regions");
       if (Array.isArray(value)) {
@@ -46,18 +49,29 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     accessorKey: "tags",
     header: "Tags",
     enableGrouping: true,
+    meta: {
+      label: "Tags",
+    },
     cell: ({ row }) => {
       const value = row.getValue("tags") as string | string[];
       if (Array.isArray(value)) {
         return (
           <div className="flex flex-wrap gap-1">
             {value.map((v) => (
-              <Badge key={v} className={tagColor[v].badge}>
+              <Badge 
+                key={v} 
+                className={tagColor[v]?.badge || ''} 
+                variant={tagColor[v] ? undefined : 'secondary'}
+              >
                 {v}
               </Badge>
             ))}
           </div>
         );
+      }
+      // Safety check for grouping - value might be undefined or not in tagColor
+      if (!value || !tagColor[value]) {
+        return <Badge variant="secondary">{value || 'Unknown'}</Badge>;
       }
       return <Badge className={tagColor[value].badge}>{value}</Badge>;
     },
@@ -103,6 +117,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     accessorKey: "active",
     header: "Active",
     enableGrouping: true,
+    meta: {
+      label: "Active",
+    },
     cell: ({ row }) => {
       const value = row.getValue("active");
       if (value) return <Check className="h-4 w-4" />;
@@ -120,6 +137,9 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     accessorKey: "public",
     header: "Public",
     enableGrouping: true,
+    meta: {
+      label: "Public",
+    },
     cell: ({ row }) => {
       const value = row.getValue("public");
       if (value) return <Check className="h-4 w-4" />;
@@ -140,9 +160,18 @@ export const columns: ColumnDef<ColumnSchema>[] = [
     ),
     cell: ({ row }) => {
       const value = row.getValue("date");
+      // Guard against invalid dates (e.g., grouped rows or bad values)
+      const date = value instanceof Date ? value : new Date(String(value));
+      if (isNaN(date.getTime())) {
+        return (
+          <div className="text-xs text-muted-foreground" suppressHydrationWarning>
+            N/A
+          </div>
+        );
+      }
       return (
         <div className="text-xs text-muted-foreground" suppressHydrationWarning>
-          {format(new Date(`${value}`), "LLL dd, y HH:mm")}
+          {format(date, "LLL dd, y HH:mm")}
         </div>
       );
     },

@@ -11,3 +11,8 @@ export type ColumnSchema = {
   date: Date;
   p95?: number | undefined;
 };
+
+// Type for column meta information
+export interface ColumnMeta {
+  label?: string;
+}
