@@ -7,9 +7,11 @@ import type {
   SortingState,
   Table,
   VisibilityState,
+  GroupingState,
 } from "@tanstack/react-table";
 import { createContext, useContext, useMemo } from "react";
 import { ControlsProvider } from "../../providers/controls";
+import { useDataTableStore } from "@/stores/createDataTableStore";
 
 // REMINDER: read about how to move controlled state out of the useReactTable hook
 // https://github.com/TanStack/table/discussions/4005#discussioncomment-7303569
@@ -21,7 +23,14 @@ interface DataTableStateContextType {
   columnOrder: string[];
   columnVisibility: VisibilityState;
   pagination: PaginationState;
+  grouping: GroupingState;
   enableColumnOrdering: boolean;
+  // Store actions
+  saveView: (name: string) => void;
+  loadView: (name: string) => void;
+  deleteView: (name: string) => void;
+  resetTable: () => void;
+  savedViews: Record<string, any>;
 }
 
 interface DataTableBaseContextType<TData = unknown, TValue = unknown> {
@@ -50,14 +59,34 @@ export const DataTableContext = createContext<DataTableContextType<
 
 export function DataTableProvider<TData, TValue>({
   children,
+  tableId = 'default',
   ...props
 }: Partial<DataTableStateContextType> &
   DataTableBaseContextType<TData, TValue> & {
     children: React.ReactNode;
+    tableId?: string;
   }) {
+  // Get additional state from store that child components might need
+  const {
+    grouping,
+    savedViews,
+    saveView,
+    loadView,
+    deleteView,
+    resetTable,
+  } = useDataTableStore(tableId);
+
   const value = useMemo(
     () => ({
       ...props,
+      // Store state
+      grouping,
+      savedViews,
+      saveView,
+      loadView,
+      deleteView,
+      resetTable,
+      // Props with defaults
       columnFilters: props.columnFilters ?? [],
       sorting: props.sorting ?? [],
       rowSelection: props.rowSelection ?? {},
@@ -73,6 +102,7 @@ export function DataTableProvider<TData, TValue>({
       props.columnOrder,
       props.columnVisibility,
       props.pagination,
+      props.grouping,
       props.table,
       props.filterFields,
       props.columns,
@@ -80,6 +110,12 @@ export function DataTableProvider<TData, TValue>({
       props.isLoading,
       props.getFacetedUniqueValues,
       props.getFacetedMinMaxValues,
+      grouping,
+      savedViews,
+      saveView,
+      loadView,
+      deleteView,
+      resetTable,
     ],
   );
 

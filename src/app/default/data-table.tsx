@@ -14,7 +14,6 @@ import { DataTablePagination } from "@/components/data-table/data-table-paginati
 import { DataTableProvider } from "@/components/data-table/data-table-provider";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
 import type { DataTableFilterField } from "@/components/data-table/types";
-import { useLocalStorage } from "@/hooks/use-local-storage";
 import { cn } from "@/lib/utils";
 import type {
   ColumnDef,
@@ -31,6 +30,7 @@ import {
   getFacetedRowModel,
   getFacetedUniqueValues,
   getFilteredRowModel,
+  getGroupedRowModel,
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
@@ -38,6 +38,7 @@ import {
 import { useQueryStates } from "nuqs";
 import * as React from "react";
 import { searchParamsParser } from "./search-params";
+import { useDataTableStore } from "@/stores/createDataTableStore";
 
 export interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -45,6 +46,7 @@ export interface DataTableProps<TData, TValue> {
   defaultColumnFilters?: ColumnFiltersState;
   // TODO: add sortingColumnFilters
   filterFields?: DataTableFilterField<TData>[];
+  tableId?: string;
 }
 
 export function DataTable<TData, TValue>({
@@ -52,26 +54,62 @@ export function DataTable<TData, TValue>({
   data,
   defaultColumnFilters = [],
   filterFields = [],
+  tableId = 'default',
 }: DataTableProps<TData, TValue>) {
-  const [columnFilters, setColumnFilters] =
-    React.useState<ColumnFiltersState>(defaultColumnFilters);
-  const [sorting, setSorting] = React.useState<SortingState>([]);
-  const [pagination, setPagination] = React.useState<PaginationState>({
-    pageIndex: 0,
-    pageSize: 10,
-  });
-  const [columnVisibility, setColumnVisibility] =
-    useLocalStorage<VisibilityState>("data-table-visibility", {});
+  // Replace useState hooks with Zustand store access
+  const {
+    columnFilters,
+    sorting,
+    pagination,
+    columnVisibility,
+    columnOrder,
+    grouping,
+    enableColumnOrdering,
+    setColumnFilters,
+    setSorting,
+    setPagination,
+    setColumnVisibility,
+    setColumnOrder,
+    setGrouping,
+    setData,
+    setFilterFields,
+  } = useDataTableStore(tableId);
+
+  // Initialize store with props  
+  React.useEffect(() => {
+    setData(data);
+    setFilterFields(filterFields);
+  }, [data, filterFields, setData, setFilterFields]);
+
+  // Initialize default filters (only on first mount)
+  React.useEffect(() => {
+    if (defaultColumnFilters.length > 0 && columnFilters.length === 0) {
+      setColumnFilters(defaultColumnFilters);
+    }
+  }, []); // Empty deps - only run once
+
   const [_, setSearch] = useQueryStates(searchParamsParser);
 
   const table = useReactTable({
     data,
     columns,
-    state: { columnFilters, sorting, columnVisibility, pagination },
+    state: { 
+      columnFilters, 
+      sorting, 
+      columnVisibility, 
+      pagination,
+      columnOrder,
+      grouping, // NEW: Add grouping support
+    },
     onColumnVisibilityChange: setColumnVisibility,
     onColumnFiltersChange: setColumnFilters,
     onSortingChange: setSorting,
     onPaginationChange: setPagination,
+    onColumnOrderChange: setColumnOrder,
+    onGroupingChange: setGrouping, // NEW: Add grouping handler
+    
+    // Add grouping model
+    getGroupedRowModel: getGroupedRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
@@ -97,10 +135,12 @@ export function DataTable<TData, TValue>({
     },
   });
 
+
+
   React.useEffect(() => {
     const columnFiltersWithNullable = filterFields.map((field) => {
       const filterValue = columnFilters.find(
-        (filter) => filter.id === field.value,
+        (filter: { id: string; value: unknown }) => filter.id === field.value,
       );
       if (!filterValue) return { id: field.value, value: null };
       return { id: field.value, value: filterValue.value };
@@ -120,12 +160,17 @@ export function DataTable<TData, TValue>({
 
   return (
     <DataTableProvider
+      tableId={tableId}
       table={table}
       columns={columns}
       filterFields={filterFields}
       columnFilters={columnFilters}
       sorting={sorting}
       pagination={pagination}
+      columnOrder={columnOrder}
+      columnVisibility={columnVisibility}
+      grouping={grouping}
+      enableColumnOrdering={enableColumnOrdering}
     >
       <div className="flex h-full w-full flex-col gap-3 sm:flex-row">
         <div

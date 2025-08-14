@@ -17,6 +17,8 @@ import { useMemo } from "react";
 import { DataTableFilterControlsDrawer } from "./data-table-filter-controls-drawer";
 import { DataTableResetButton } from "./data-table-reset-button";
 import { DataTableViewOptions } from "./data-table-view-options";
+import { DataTableSavedViews } from "./data-table-saved-views";
+import { DataTableGrouping } from "./data-table-grouping";
 
 interface DataTableToolbarProps {
   renderActions?: () => React.ReactNode;
@@ -95,6 +97,8 @@ export function DataTableToolbar({ renderActions }: DataTableToolbarProps) {
         </div>
       </div>
       <div className="ml-auto flex items-center gap-2">
+        {/* <DataTableGrouping /> */}
+        <DataTableSavedViews />
         {filters.length ? <DataTableResetButton /> : null}
         {renderActions?.()}
         <DataTableViewOptions />

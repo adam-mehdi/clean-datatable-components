@@ -5,6 +5,7 @@ import { data } from "./data";
 import { DataTable } from "./data-table";
 import { searchParamsCache } from "./search-params";
 import { Skeleton } from "./skeleton";
+import { ExternalTableControls } from "@/components/external-table-controls";
 
 export default async function Page({
   searchParams,
@@ -15,6 +16,7 @@ export default async function Page({
 
   return (
     <React.Suspense fallback={<Skeleton />}>
+      <ExternalTableControls />
       <DataTable
         columns={columns}
         data={data}
