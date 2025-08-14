@@ -97,7 +97,7 @@ export function DataTableToolbar({ renderActions }: DataTableToolbarProps) {
         </div>
       </div>
       <div className="ml-auto flex items-center gap-2">
-        {/* <DataTableGrouping /> */}
+        <DataTableGrouping />
         <DataTableSavedViews />
         {filters.length ? <DataTableResetButton /> : null}
         {renderActions?.()}

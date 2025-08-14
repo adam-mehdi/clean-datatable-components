@@ -1,11 +1,8 @@
 import * as React from "react";
-import { columns } from "./columns";
-import { filterFields } from "./constants";
-import { data } from "./data";
-import { DataTable } from "./data-table";
+import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { searchParamsCache } from "./search-params";
-import { Skeleton } from "./skeleton";
-import { ExternalTableControls } from "@/components/external-table-controls";
+import { tableDataQueryOptions } from "@/api/actions";
+import { ClientPage } from "./client";
 
 export default async function Page({
   searchParams,
@@ -13,21 +10,24 @@ export default async function Page({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const search = searchParamsCache.parse(await searchParams);
+  
+  // Create a new QueryClient for this request
+  const queryClient = new QueryClient();
+  
+  // Prefetch the table data on the server
+  await queryClient.prefetchQuery(tableDataQueryOptions);
+  
+  // Prepare default column filters from search params
+  const defaultColumnFilters = Object.entries(search)
+    .map(([key, value]) => ({
+      id: key,
+      value,
+    }))
+    .filter(({ value }) => value ?? undefined);
 
   return (
-    <React.Suspense fallback={<Skeleton />}>
-      <ExternalTableControls />
-      <DataTable
-        columns={columns}
-        data={data}
-        filterFields={filterFields}
-        defaultColumnFilters={Object.entries(search)
-          .map(([key, value]) => ({
-            id: key,
-            value,
-          }))
-          .filter(({ value }) => value ?? undefined)}
-      />
-    </React.Suspense>
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <ClientPage defaultColumnFilters={defaultColumnFilters} />
+    </HydrationBoundary>
   );
 }

@@ -4,6 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useDataTableStore } from "@/stores/createDataTableStore";
 import { Badge } from "@/components/ui/badge";
+import type { ColumnSchema } from "@/app/default/types";
+
+// Type-safe column keys from the schema
+type ColumnKey = keyof ColumnSchema;
 
 export function ExternalTableControls({ tableId = 'default' }: { tableId?: string }) {
   const {
@@ -19,15 +23,25 @@ export function ExternalTableControls({ tableId = 'default' }: { tableId?: strin
     resetTable,
   } = useDataTableStore(tableId);
 
-  const addStatusFilter = () => {
+  // Type-safe filter function
+  const addColumnFilter = (columnId: ColumnKey, value: any) => {
     setColumnFilters([
       ...columnFilters,
-      { id: "status_code", value: [200] }
+      { id: columnId, value }
     ]);
   };
 
+  // Type-safe sorting function
+  const addColumnSort = (columnId: ColumnKey, desc: boolean = false) => {
+    setSorting([{ id: columnId, desc }]);
+  };
+
+  const addActiveFilter = () => {
+    addColumnFilter("active", [true]);
+  };
+
   const addRegionSort = () => {
-    setSorting([{ id: "region", desc: false }]);
+    addColumnSort("regions", false);
   };
 
   const goToPage = (page: number) => {
@@ -35,7 +49,7 @@ export function ExternalTableControls({ tableId = 'default' }: { tableId?: strin
   };
 
   const groupByRegion = () => {
-    setGrouping(["region"]);
+    setGrouping(["regions"]);
   };
 
   return (
@@ -49,8 +63,8 @@ export function ExternalTableControls({ tableId = 'default' }: { tableId?: strin
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-wrap gap-2">
-          <Button onClick={addStatusFilter} variant="outline" size="sm">
-            Filter Status = 200
+          <Button onClick={addActiveFilter} variant="outline" size="sm">
+            Filter Active = true
           </Button>
           <Button onClick={addRegionSort} variant="outline" size="sm">
             Sort by Region

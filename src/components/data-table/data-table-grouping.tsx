@@ -9,23 +9,23 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useDataTable } from "@/components/data-table/data-table-provider";
-import { useDataTableStore } from "@/stores/createDataTableStore";
 import { Group } from "lucide-react";
 
-export function DataTableGrouping({ tableId = 'default' }: { tableId?: string }) {
-  const { columns } = useDataTable();
-  const { grouping, setGrouping } = useDataTableStore(tableId);
+export function DataTableGrouping() {
+  const { table, columns } = useDataTable();
   
-  // Temporarily disable groupable columns to test basic functionality
-  const groupableColumns: any[] = [];
+  const groupableColumns = columns.filter((col: any) => 
+    col.enableGrouping !== false && col.accessorKey
+  );
 
+  const grouping = table.getState().grouping;
   const currentGrouping = grouping.length > 0 ? grouping[0] : "";
 
   const handleGroupingChange = (columnId: string) => {
     if (columnId === "none") {
-      setGrouping([]);
+      table.setGrouping([]);
     } else {
-      setGrouping([columnId]);
+      table.setGrouping([columnId]);
     }
   };
 
@@ -49,7 +49,7 @@ export function DataTableGrouping({ tableId = 'default' }: { tableId?: string })
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => setGrouping([])}
+          onClick={() => table.setGrouping([])}
           className="h-8 px-2 lg:px-3"
         >
           Clear

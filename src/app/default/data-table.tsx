@@ -99,14 +99,14 @@ export function DataTable<TData, TValue>({
       columnVisibility, 
       pagination,
       columnOrder,
-      grouping, // NEW: Add grouping support
+      grouping, 
     },
     onColumnVisibilityChange: setColumnVisibility,
     onColumnFiltersChange: setColumnFilters,
     onSortingChange: setSorting,
     onPaginationChange: setPagination,
     onColumnOrderChange: setColumnOrder,
-    onGroupingChange: setGrouping, // NEW: Add grouping handler
+    onGroupingChange: setGrouping,
     
     // Add grouping model
     getGroupedRowModel: getGroupedRowModel(),

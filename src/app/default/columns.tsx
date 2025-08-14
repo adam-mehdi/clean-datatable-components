@@ -26,6 +26,7 @@ export const columns: ColumnDef<ColumnSchema>[] = [
   {
     accessorKey: "regions",
     header: "Regions",
+    enableGrouping: true,
     cell: ({ row }) => {
       const value = row.getValue("regions");
       if (Array.isArray(value)) {
@@ -44,6 +45,7 @@ export const columns: ColumnDef<ColumnSchema>[] = [
   {
     accessorKey: "tags",
     header: "Tags",
+    enableGrouping: true,
     cell: ({ row }) => {
       const value = row.getValue("tags") as string | string[];
       if (Array.isArray(value)) {
@@ -100,6 +102,7 @@ export const columns: ColumnDef<ColumnSchema>[] = [
   {
     accessorKey: "active",
     header: "Active",
+    enableGrouping: true,
     cell: ({ row }) => {
       const value = row.getValue("active");
       if (value) return <Check className="h-4 w-4" />;
@@ -116,6 +119,7 @@ export const columns: ColumnDef<ColumnSchema>[] = [
   {
     accessorKey: "public",
     header: "Public",
+    enableGrouping: true,
     cell: ({ row }) => {
       const value = row.getValue("public");
       if (value) return <Check className="h-4 w-4" />;
