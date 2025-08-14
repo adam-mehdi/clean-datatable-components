@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useDataTable } from "@/components/data-table/data-table-provider";
-import { Group } from "lucide-react";
+// import { Group } from "lucide-react";
 import * as React from "react";
 
 export function DataTableGrouping() {
@@ -46,7 +46,7 @@ export function DataTableGrouping() {
 
   return (
     <div className="flex items-center space-x-2">
-      <Group className="h-4 w-4 text-muted-foreground" />
+      {/* <Group className="h-4 w-4 text-muted-foreground" /> */}
       <Select value={currentGrouping} onValueChange={handleGroupingChange}>
         <SelectTrigger className="h-8 w-[140px]">
           <SelectValue placeholder="Group by..." />

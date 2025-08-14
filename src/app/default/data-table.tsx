@@ -1,13 +1,5 @@
 "use client";
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/custom/table";
 import { DataTableFilterCommand } from "@/components/data-table/data-table-filter-command";
 import { DataTableFilterControls } from "@/components/data-table/data-table-filter-controls";
 import { DataTablePagination } from "@/components/data-table/data-table-pagination";
@@ -18,14 +10,11 @@ import { cn } from "@/lib/utils";
 import type {
   ColumnDef,
   ColumnFiltersState,
-  PaginationState,
-  SortingState,
   Table as TTable,
-  VisibilityState,
 } from "@tanstack/react-table";
 import {
-  flexRender,
   getCoreRowModel,
+  getExpandedRowModel,
   getFacetedMinMaxValues,
   getFacetedRowModel,
   getFacetedUniqueValues,
@@ -39,6 +28,17 @@ import { useQueryStates } from "nuqs";
 import * as React from "react";
 import { searchParamsParser } from "./search-params";
 import { useDataTableStore } from "@/stores/createDataTableStore";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/custom/table";
+import { Button } from "@/components/ui/button";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import { flexRender } from "@tanstack/react-table";
 
 export interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -116,6 +116,8 @@ export function DataTable<TData, TValue>({
     getFacetedRowModel: getFacetedRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     getFacetedMinMaxValues: getFacetedMinMaxValues(),
+    // Enable row expansion for grouped rows
+    getExpandedRowModel: getExpandedRowModel(),
     // REMINDER: it doesn't support array of strings (WARNING: might not work for other types)
     getFacetedUniqueValues: (table: TTable<TData>, columnId: string) => () => {
       const facets = getFacetedUniqueValues<TData>()(table, columnId)();
@@ -184,59 +186,107 @@ export function DataTable<TData, TValue>({
         <div className="flex max-w-full flex-1 flex-col gap-4 overflow-hidden p-1">
           <DataTableFilterCommand searchParamsParser={searchParamsParser} />
           <DataTableToolbar />
-          <div className="rounded-md border">
-            <Table>
-              <TableHeader className="bg-muted/50">
+          <Table>
+            <TableHeader className="bg-muted/50">
                 {table.getHeaderGroups().map((headerGroup) => (
-                  <TableRow
+                <TableRow
                     key={headerGroup.id}
                     className="hover:bg-transparent"
-                  >
+                >
                     {headerGroup.headers.map((header) => {
-                      return (
+                    return (
                         <TableHead key={header.id}>
-                          {header.isPlaceholder
+                        {header.isPlaceholder
                             ? null
                             : flexRender(
                                 header.column.columnDef.header,
                                 header.getContext(),
-                              )}
+                            )}
                         </TableHead>
-                      );
+                    );
                     })}
-                  </TableRow>
+                </TableRow>
                 ))}
-              </TableHeader>
-              <TableBody>
+            </TableHeader>
+            <TableBody>
                 {table.getRowModel().rows?.length ? (
-                  table.getRowModel().rows.map((row) => (
+                table.getRowModel().rows.map((row) => {
+                    const isGroupedRow = row.getIsGrouped();
+                    
+                    return (
                     <TableRow
-                      key={row.id}
-                      data-state={row.getIsSelected() && "selected"}
+                        key={row.id}
+                        data-state={row.getIsSelected() && "selected"}
+                        className={cn(
+                        isGroupedRow && [
+                            "bg-muted/30 hover:bg-muted/40",
+                            "dark:bg-muted/20 dark:hover:bg-muted/30",
+                            "font-medium"
+                        ]
+                        )}
                     >
-                      {row.getVisibleCells().map((cell) => (
-                        <TableCell key={cell.id}>
-                          {flexRender(
-                            cell.column.columnDef.cell,
-                            cell.getContext(),
-                          )}
-                        </TableCell>
-                      ))}
+                        {row.getVisibleCells().map((cell, index) => {
+                        if (isGroupedRow && index === 0) {
+                            // First cell in grouped row - show expand/collapse button and group value
+                            return (
+                            <TableCell key={cell.id} className="py-3">
+                                <div className="flex items-center gap-2">
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-6 w-6 p-0"
+                                    onClick={() => row.toggleExpanded()}
+                                >
+                                    {row.getIsExpanded() ? (
+                                    <ChevronDown className="h-4 w-4" />
+                                    ) : (
+                                    <ChevronRight className="h-4 w-4" />
+                                    )}
+                                </Button>
+                                <span className="font-medium">
+                                    {flexRender(
+                                    cell.column.columnDef.cell,
+                                    cell.getContext(),
+                                    )}
+                                </span>
+                                <span className="text-sm text-muted-foreground">
+                                    ({row.subRows.length} items)
+                                </span>
+                                </div>
+                            </TableCell>
+                            );
+                        } else if (isGroupedRow && index > 0) {
+                            // Other cells in grouped row - show empty
+                            return <TableCell key={cell.id} />;
+                        } else {
+                            // Regular row cell - check if this column is being grouped
+                            const isColumnGrouped = grouping.includes(cell.column.id);
+                            
+                            return (
+                            <TableCell key={cell.id}>
+                                {isColumnGrouped ? null : flexRender(
+                                cell.column.columnDef.cell,
+                                cell.getContext(),
+                                )}
+                            </TableCell>
+                            );
+                        }
+                        })}
                     </TableRow>
-                  ))
+                    );
+                })
                 ) : (
-                  <TableRow>
+                <TableRow>
                     <TableCell
-                      colSpan={columns.length}
-                      className="h-24 text-center"
+                    colSpan={columns.length}
+                    className="h-24 text-center"
                     >
-                      No results.
+                    No results.
                     </TableCell>
-                  </TableRow>
+                </TableRow>
                 )}
-              </TableBody>
-            </Table>
-          </div>
+            </TableBody>
+          </Table>
           <DataTablePagination />
         </div>
       </div>

@@ -40,19 +40,15 @@ export function DataTableFilterSlider<TData>({
     if (debouncedInput?.length === 2) {
       column?.setFilterValue(debouncedInput);
     }
-  }, [debouncedInput]);
+  }, [debouncedInput, column]);
 
   useEffect(() => {
-    if (debouncedInput?.length !== 2) {
-    } else if (!filters) {
+    if (!filters) {
       setInput(null);
-    } else if (
-      debouncedInput[0] !== filters[0] ||
-      debouncedInput[1] !== filters[1]
-    ) {
+    } else if (filters && (!input || debouncedInput?.[0] !== filters[0] || debouncedInput?.[1] !== filters[1])) {
       setInput(filters);
     }
-  }, [filters]);
+  }, [filters, input, debouncedInput]);
 
   return (
     <div className="grid gap-2">
